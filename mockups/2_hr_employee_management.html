@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR Employee Management Dashboard - Holistart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#6d797b",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-container": "#00818f",
+                        "on-secondary-fixed-variant": "#354a53",
+                        "on-secondary-fixed": "#071e27",
+                        "on-primary-container": "#f7feff",
+                        "inverse-primary": "#66d6e7",
+                        "primary": "#006671",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed": "#cfe6f2",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed-dim": "#66d6e7",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-container": "#cfe6f2",
+                        "on-secondary-container": "#526772",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-container": "#ab6225",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "tertiary-fixed": "#ffdcc5",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb782",
+                        "on-primary-fixed": "#001f24",
+                        "secondary-fixed-dim": "#b4cad6",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "on-surface-variant": "#3d494b",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed": "#97f0ff",
+                        "outline-variant": "#bcc9cb",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary": "#4c616c",
+                        "on-surface": "#191c1d",
+                        "on-background": "#191c1d",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#006874",
+                        "on-tertiary-fixed": "#301400",
+                        "tertiary": "#8d4a0c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "sidebar_width": "260px",
+                        "xl": "32px",
+                        "container_max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-sidebar_width bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm flex-col py-lg transition-all duration-200 ease-in-out z-20">
+<div class="px-lg mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Holistart</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">HR Management</p>
+</div>
+<ul class="flex flex-col gap-sm flex-1 overflow-y-auto font-body-md text-body-md">
+<li>
+<a class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container border-l-4 border-primary rounded-r-lg" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                    Home
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                    Approved Onboardings
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+                    Emp Code Assignment
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                    Offer Letters
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+                    Documents
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+                    User Management
+                </a>
+</li>
+</ul>
+<div class="px-lg mt-auto pb-4">
+<div class="flex items-center gap-md p-sm rounded-lg hover:bg-surface-container-high cursor-pointer transition-colors">
+<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="A professional headshot of an Indian female HR manager in a modern office setting. She is wearing business casual attire, smiling warmly. Soft, natural lighting from a nearby window illuminates her face. The background is a slightly blurred, high-key, modern corporate workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoJMcrnzkU5TitUejbfQL6MvCReS4CNDFbtMv2JiJJo4hq_SkTEzi-t3j61Dz0E8CD7A58ArsfYNfSc_-iecuWGsMERwurOngOkWDVQmn12AMvZ6EGodPJ_3PuG3134lvoESu8jPwXYW17se5u-0kxUwc1kI15lJddWWbvBtPhPtv-UevyDPOZih_wIcDdQxljYBgsjwWfTEakfJJTg-holC7fXbcEO41JfPQxRWwaIodVQWMGJ5EdYE7eXBcRvFQN7uHXLsDCzS5X"/>
+<div class="flex-1 min-w-0">
+<p class="font-title-lg text-title-lg text-on-surface truncate text-sm">Namrata Singh</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">HR</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="hidden md:flex fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface dark:bg-inverse-surface shadow-sm items-center justify-between px-lg z-10 font-body-md text-body-md">
+<div class="flex-1 flex items-center">
+<div class="relative w-full max-w-md">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-outline-variant rounded-lg leading-5 bg-surface-container-lowest placeholder-on-surface-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition duration-150 ease-in-out" placeholder="Search candidates..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors relative cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 block h-2 w-2 rounded-full bg-error ring-2 ring-surface"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<img class="h-8 w-8 rounded-full object-cover" data-alt="A professional headshot of an Indian female HR manager in a modern office setting. She is wearing business casual attire, smiling warmly. Soft, natural lighting from a nearby window illuminates her face. The background is a slightly blurred, high-key, modern corporate workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKs_XVYDfMH_klVYhFChWdZtYrT6PLxT4BTYyL2_ZrXvvCwLL7Lo0o1frDMYg_b1AL9mSWRvX4AuZDGVXOkEGrVyqC59muFGGbmpOAkCmitTjqg-MKXhxYO5_DSSoyDyRQZJkVBicIxXprvPw8DoalM0PBBLkaSWEBWU249QG0J1tpZFVv4v60TaJ6FeAcLsaqphDHeoaQ-DO4LlwVNaaCM5jl4SswCULVNSp_BtGxEb81LWGjHeVfajTpl5fZABT1ms1_8NwHOkXS"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-[260px] pt-16 md:pt-24 p-4 md:p-lg flex flex-col gap-lg max-w-container_max mx-auto w-full">
+<!-- Page Header -->
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">HR Dashboard</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage and verify employee onboarding requests</p>
+</div>
+<!-- KPI Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-md shadow-[0px_1px_3px_rgba(0,0,0,0.05),0px_4px_6px_rgba(0,0,0,0.02)] border border-surface-container-high flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Pending Verifications</p>
+<div class="p-2 bg-primary-container/20 rounded-full text-primary">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<p class="font-display text-display text-on-surface">8</p>
+<p class="font-body-md text-body-md text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_down">trending_down</span>
+<span>-2 from yesterday</span>
+</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-md shadow-[0px_1px_3px_rgba(0,0,0,0.05),0px_4px_6px_rgba(0,0,0,0.02)] border border-surface-container-high flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Offer Letters Generated</p>
+<div class="p-2 bg-green-100 rounded-full text-green-700">
+<span class="material-symbols-outlined" data-icon="mark_email_read">mark_email_read</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<p class="font-display text-display text-on-surface">45</p>
+<p class="font-body-md text-body-md text-green-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span>+12 this week</span>
+</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-md shadow-[0px_1px_3px_rgba(0,0,0,0.05),0px_4px_6px_rgba(0,0,0,0.02)] border border-surface-container-high flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">EMP Code Pending</p>
+<div class="p-2 bg-amber-100 rounded-full text-amber-700">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<p class="font-display text-display text-on-surface">3</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-lg p-md shadow-[0px_1px_3px_rgba(0,0,0,0.05),0px_4px_6px_rgba(0,0,0,0.02)] border border-surface-container-high flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Disputes Raised</p>
+<div class="p-2 bg-error-container rounded-full text-error">
+<span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<p class="font-display text-display text-on-surface">1</p>
+<button class="font-label-md text-label-md text-error hover:underline">View Details</button>
+</div>
+</div>
+</div>
+<!-- Two Column Layout Area -->
+<div class="flex flex-col xl:flex-row gap-lg flex-1 min-h-0">
+<!-- Left Column: Data Table Container -->
+<div class="flex-1 bg-surface-container-lowest rounded-lg shadow-[0px_1px_3px_rgba(0,0,0,0.05),0px_4px_6px_rgba(0,0,0,0.02)] border border-surface-container-high flex flex-col overflow-hidden min-w-0">
+<div class="px-md py-sm border-b border-surface-container-high bg-surface-bright flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg text-on-surface">Approved Onboardings - Current Requests</h3>
+<div class="flex gap-2">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span></button>
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse whitespace-nowrap font-body-md text-body-md">
+<thead class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant uppercase sticky top-0 z-10 border-b border-surface-container-high">
+<tr>
+<th class="px-md py-3 font-medium">Sr No</th>
+<th class="px-md py-3 font-medium">Candidate Name</th>
+<th class="px-md py-3 font-medium">Position</th>
+<th class="px-md py-3 font-medium">Department</th>
+<th class="px-md py-3 font-medium">Manager</th>
+<th class="px-md py-3 font-medium">HR Verified</th>
+<th class="px-md py-3 font-medium">Offer Status</th>
+<th class="px-md py-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high bg-surface-container-lowest">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer bg-primary-container/5" onclick="selectRow(this)">
+<td class="px-md py-3 text-on-surface-variant">1</td>
+<td class="px-md py-3 font-medium text-on-surface">Aman Gupta</td>
+<td class="px-md py-3 text-on-surface-variant">Warehouse Executive</td>
+<td class="px-md py-3 text-on-surface-variant">Operations</td>
+<td class="px-md py-3 text-on-surface-variant">Rajesh Kumar</td>
+<td class="px-md py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary-container/10 text-primary">Not Verified</span>
+</td>
+<td class="px-md py-3 text-on-surface-variant">Pending Offer</td>
+<td class="px-md py-3 text-right space-x-2">
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-transparent font-label-md text-label-md rounded-md text-on-primary bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm transition-colors">Verify</button>
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-surface-container-high font-label-md text-label-md rounded-md text-outline bg-surface-container-low cursor-not-allowed" disabled="">Generate Offer</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer" onclick="selectRow(this)">
+<td class="px-md py-3 text-on-surface-variant">2</td>
+<td class="px-md py-3 font-medium text-on-surface">Priya Sharma</td>
+<td class="px-md py-3 text-on-surface-variant">Supply Chain Analyst</td>
+<td class="px-md py-3 text-on-surface-variant">SCM</td>
+<td class="px-md py-3 text-on-surface-variant">Rajesh Kumar</td>
+<td class="px-md py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Verified</span>
+</td>
+<td class="px-md py-3 text-on-surface-variant">Offer Sent</td>
+<td class="px-md py-3 text-right space-x-2">
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-outline-variant font-label-md text-label-md rounded-md text-on-surface-variant bg-surface-container-lowest hover:bg-surface-container-low focus:outline-none transition-colors">View</button>
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-transparent font-label-md text-label-md rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none shadow-sm transition-colors">Generate Offer</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer" onclick="selectRow(this)">
+<td class="px-md py-3 text-on-surface-variant">3</td>
+<td class="px-md py-3 font-medium text-on-surface">Rahul Varma</td>
+<td class="px-md py-3 text-on-surface-variant">Senior Manager</td>
+<td class="px-md py-3 text-on-surface-variant">Finance</td>
+<td class="px-md py-3 text-on-surface-variant">Amit Shah</td>
+<td class="px-md py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Verified</span>
+</td>
+<td class="px-md py-3 text-on-surface-variant">Pending Offer</td>
+<td class="px-md py-3 text-right space-x-2">
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-outline-variant font-label-md text-label-md rounded-md text-on-surface-variant bg-surface-container-lowest hover:bg-surface-container-low focus:outline-none transition-colors">View</button>
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-transparent font-label-md text-label-md rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none shadow-sm transition-colors">Generate Offer</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer" onclick="selectRow(this)">
+<td class="px-md py-3 text-on-surface-variant">4</td>
+<td class="px-md py-3 font-medium text-on-surface">Sneha Reddy</td>
+<td class="px-md py-3 text-on-surface-variant">Logistics Coordinator</td>
+<td class="px-md py-3 text-on-surface-variant">Operations</td>
+<td class="px-md py-3 text-on-surface-variant">Rajesh Kumar</td>
+<td class="px-md py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-error-container text-error">Dispute</span>
+</td>
+<td class="px-md py-3 text-error">Action Required</td>
+<td class="px-md py-3 text-right space-x-2">
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-error font-label-md text-label-md rounded-md text-error bg-surface-container-lowest hover:bg-error-container focus:outline-none transition-colors">Review</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer" onclick="selectRow(this)">
+<td class="px-md py-3 text-on-surface-variant">5</td>
+<td class="px-md py-3 font-medium text-on-surface">Vikram Singh</td>
+<td class="px-md py-3 text-on-surface-variant">Procurement Specialist</td>
+<td class="px-md py-3 text-on-surface-variant">SCM</td>
+<td class="px-md py-3 text-on-surface-variant">Rajesh Kumar</td>
+<td class="px-md py-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary-container/10 text-primary">Not Verified</span>
+</td>
+<td class="px-md py-3 text-on-surface-variant">Pending Offer</td>
+<td class="px-md py-3 text-right space-x-2">
+<button class="inline-flex items-center justify-center px-3 py-1.5 border border-transparent font-label-md text-label-md rounded-md text-on-primary bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm transition-colors">Verify</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Verification Panel -->
+<div class="w-full xl:w-80 bg-surface-container-lowest rounded-lg shadow-[0px_1px_3px_rgba(0,0,0,0.05),0px_4px_6px_rgba(0,0,0,0.02)] border border-surface-container-high flex flex-col shrink-0 overflow-hidden">
+<div class="px-md py-sm border-b border-surface-container-high bg-surface-bright flex justify-between items-center">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Verification Checklist</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Aman Gupta</p>
+</div>
+</div>
+<div class="p-md flex-1 overflow-y-auto">
+<ul class="space-y-4">
+<!-- Checklist Item 1 -->
+<li class="flex items-start">
+<div class="flex items-center h-5">
+<input checked="" class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded rounded" id="chk-personal" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-body-md text-body-md text-on-surface font-medium cursor-pointer" for="chk-personal">Personal Details</label>
+<p class="text-xs text-green-600 mt-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span> Uploaded</p>
+</div>
+</li>
+<!-- Checklist Item 2 -->
+<li class="flex items-start">
+<div class="flex items-center h-5">
+<input checked="" class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded" id="chk-aadhaar" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm flex-1 flex justify-between items-start">
+<div>
+<label class="font-body-md text-body-md text-on-surface font-medium cursor-pointer" for="chk-aadhaar">Aadhaar Card</label>
+<p class="text-xs text-green-600 mt-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span> Verified by API</p>
+</div>
+<button class="text-primary hover:underline text-xs">View</button>
+</div>
+</li>
+<!-- Checklist Item 3 -->
+<li class="flex items-start">
+<div class="flex items-center h-5">
+<input checked="" class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded" id="chk-pan" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm flex-1 flex justify-between items-start">
+<div>
+<label class="font-body-md text-body-md text-on-surface font-medium cursor-pointer" for="chk-pan">PAN Card</label>
+<p class="text-xs text-green-600 mt-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span> Verified by API</p>
+</div>
+<button class="text-primary hover:underline text-xs">View</button>
+</div>
+</li>
+<hr class="border-surface-container-high my-2"/>
+<!-- Checklist Item 4 -->
+<li class="flex items-start">
+<div class="flex items-center h-5">
+<input class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded" id="chk-bank" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-body-md text-body-md text-on-surface font-medium cursor-pointer" for="chk-bank">Bank Details</label>
+<p class="text-xs text-amber-600 mt-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="hourglass_empty">hourglass_empty</span> Pending Upload</p>
+</div>
+</li>
+<!-- Checklist Item 5 -->
+<li class="flex items-start">
+<div class="flex items-center h-5">
+<input class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded" id="chk-address" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-body-md text-body-md text-on-surface font-medium cursor-pointer" for="chk-address">Address Proof</label>
+<p class="text-xs text-error mt-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="error">error</span> Missing</p>
+</div>
+</li>
+<!-- Checklist Item 6 -->
+<li class="flex items-start">
+<div class="flex items-center h-5">
+<input class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded" id="chk-uan" type="checkbox"/>
+</div>
+<div class="ml-3 text-sm">
+<label class="font-body-md text-body-md text-on-surface font-medium cursor-pointer" for="chk-uan">UAN/ESIC</label>
+<p class="text-xs text-on-surface-variant mt-0.5">Not Applicable</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="p-md border-t border-surface-container-high bg-surface-bright flex flex-col gap-2">
+<button class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent font-headline-md text-body-md font-medium rounded-lg text-on-primary bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm transition-colors opacity-50 cursor-not-allowed">
+                        Verify User Data
+                    </button>
+<button class="w-full inline-flex items-center justify-center px-4 py-2 border border-error font-headline-md text-body-md font-medium rounded-lg text-error bg-surface-container-lowest hover:bg-error-container focus:outline-none transition-colors">
+                        Reject
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple row selection visual toggle for demo purposes
+        function selectRow(element) {
+            const tbody = element.parentElement;
+            const rows = tbody.querySelectorAll('tr');
+            rows.forEach(row => {
+                row.classList.remove('bg-primary-container/5');
+            });
+            element.classList.add('bg-primary-container/5');
+        }
+    </script>
+</body></html>
